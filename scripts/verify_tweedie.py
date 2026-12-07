@@ -11,7 +11,7 @@ from diffusion_toy.distributions import Gaussian, TwoComponentGaussianMixture
 FIGURE_DIRECTORY = Path(__file__).resolve().parent.parent / "figures"
 SEED = 0
 MUS = [-2, 1]
-SIGMAS = [0.5, 1]
+SDS = [0.5, 1]
 WEIGHTS = [0.3, 0.7]
 SIGMA = 1
 N_SAMPLES = 5000
@@ -20,24 +20,24 @@ class GaussianKDE:
     def __init__(self, samples):
         self.kde = gaussian_kde(samples)
 
-    def density(self, x_sigma):
-        return self.kde(x_sigma)
+    def density(self, x):
+        return self.kde(x)
 
-    def derivative(self, x_sigma):
+    def density_derivative(self, x):
         """
         Only valid on a sorted, finely spaced grid of points.
         """
-        return np.gradient(self.density(x_sigma), x_sigma)
+        return np.gradient(self.density(x), x)
 
 def tweedie(p_sigma, x_sigma, sigma):
-    return x_sigma + sigma**2 * p_sigma.derivative(x_sigma) / p_sigma.density(x_sigma)
+    return x_sigma + sigma**2 * p_sigma.density_derivative(x_sigma) / p_sigma.density(x_sigma)
 
 def make_x_sigma_grid(mixture, width=3, n_points=500):
     mus = [mixture.gaussians[0].mu, mixture.gaussians[1].mu]
-    sigmas = [mixture.gaussians[0].sigma, mixture.gaussians[1].sigma]
+    sds = [mixture.gaussians[0].sd, mixture.gaussians[1].sd]
     return np.linspace(
-        np.min(mus) - width*np.max(sigmas),
-        np.max(mus) + width*np.max(sigmas),
+        np.min(mus) - width*np.max(sds),
+        np.max(mus) + width*np.max(sds),
         n_points
     )
 
@@ -48,7 +48,7 @@ def bayes_tweedie_comparison(mixture, sigma=1):
     noised_mixture = mixture.noised(sigma)
     x_sigma_grid = make_x_sigma_grid(noised_mixture)
 
-    posteriors = [mixture.posterior(x, sigma) for x in x_sigma_grid]
+    posteriors = [mixture.clean_given_noisy(x, sigma) for x in x_sigma_grid]
     posterior_means = np.array([posterior.mean() for posterior in posteriors])
 
     tweedie_means = tweedie(
@@ -97,7 +97,7 @@ def kde_tweedie_comparison(mixture, rng, n=5000, sigma=1):
 def main():
     rng = np.random.default_rng(SEED)
     mixture = TwoComponentGaussianMixture(
-        [Gaussian(MUS[0], SIGMAS[0]), Gaussian(MUS[1], SIGMAS[1])],
+        [Gaussian(MUS[0], SDS[0]), Gaussian(MUS[1], SDS[1])],
         WEIGHTS
     )
     bayes_tweedie_comparison(mixture, SIGMA)
