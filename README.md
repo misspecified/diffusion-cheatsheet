@@ -184,4 +184,16 @@ $$
 \frac{\partial q}{\partial \sigma} = -\frac{\partial}{\partial x} (v q) \qquad (12)
 $$
 
+Conversely, among solutions with $vq \to 0$ as $x \to -\infty$, (12) has only one with a given starting density $q(\cdot; \sigma_0)$. So a solution with $vq \to 0$ is the density of the moving samples if and only if it has the right density at $\sigma_0$.
+
 This is a standard result in fluid dynamics; here is a [sketch proof](proofs/continuity-equation.md).
+
+To sample from $p_0$, we will sample from $p(x; \sigma)$ for very large $\sigma$ and evolve this sample according to some $v(x, \sigma)$.
+We need to choose $v(x, \sigma)$ such that if $x(\sigma_0)$ has density $p(\cdot; \sigma_0)$, then $x(\sigma)$ has density $p(\cdot; \sigma)$ for all $\sigma$.
+Combining the previous results, we find that the only choice of $v$ is:
+
+$$
+v(x, \sigma) = -\sigma \frac{\partial}{\partial x} \log{p(x; \sigma)}
+$$
+
+[Proof](proofs/how-x-varies-with-sigma.md)

@@ -1,10 +1,14 @@
 Assume the setup as in [ODE formulation](../README.md#ode-formulation).
 
-We aim to show:
+We aim to show two things. First, the density $q$ of the moving samples satisfies:
 
 $$
 \frac{\partial q}{\partial \sigma} = -\frac{\partial}{\partial x} (v q)
 $$
+
+Second, any solution $f$ of this equation with $vf \to 0$ as $x \to -\infty$ and $f(\cdot; \sigma_0) = q(\cdot; \sigma_0)$ is equal to $q$.
+
+#### The continuity equation
 
 Fix a point $`(\sigma^{\ast}, x^{\ast})`$, and let $a(\sigma)$ be the trajectory of a sample passing through it, so that $`a(\sigma^{\ast}) = x^{\ast}`$ and $a'(\sigma) = v(a(\sigma), \sigma)$. This trajectory is fully determined by the ODE and the point. Therefore, different trajectories cannot cross. If they intersected at some point, following the velocity forwards and backwards would leave us on identical curves.
 
@@ -56,3 +60,34 @@ $$
 \frac{\partial q}{\partial \sigma} = -\frac{\partial}{\partial x} (v q)
 $$
 
+#### Uniqueness
+
+Let $F$ be the CDF of $f$.
+
+Integrating (12) from $-\infty$ to $x$ gives:
+
+$$
+\frac{\partial}{\partial \sigma} \int_{-\infty}^x f(x'; \sigma) dx' = -\left[ v f \right]_{-\infty}^{x}
+$$
+
+Using $vf \to 0$ as $x \to -\infty$:
+
+$$
+\frac{\partial F}{\partial \sigma} = -vf
+$$
+
+Let $a(\sigma)$ be a trajectory defined by $v$, so that $a'(\sigma) = v(a(\sigma), \sigma)$. Then:
+
+$$
+\begin{aligned}
+\frac{d}{d\sigma} F(a(\sigma); \sigma)
+&= \left. \frac{\partial F}{\partial x} \right|_{x = a(\sigma)} a'(\sigma) + \left. \frac{\partial F}{\partial \sigma} \right|_{x = a(\sigma)} \\
+&= f(a(\sigma); \sigma) a'(\sigma) - v(a(\sigma), \sigma) f(a(\sigma); \sigma) \\
+&= 0
+\end{aligned}
+$$
+
+So $F$ is constant along $a(\sigma)$.
+$Q$ is also constant along $a(\sigma)$, by the previous non-crossing argument.
+
+Since $F$ and $Q$ agree at $\sigma_0$, they must agree along every trajectory. Since every point lies on some trajectory, they agree everywhere. So $F = Q$ everywhere, and $f = q$.
