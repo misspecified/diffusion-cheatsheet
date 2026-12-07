@@ -1,5 +1,15 @@
 # Numerical verification
 
+## Running the scripts
+
+From the repo root, run:
+
+```
+pip install -r requirements.txt
+```
+
+## Tweedie's Formula
+
 The following visually verifies 1-dimensional [Tweedie's formula](proofs/tweedies-formula-1d.md) for a Gaussian mixture prior:
 
 $$
