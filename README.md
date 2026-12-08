@@ -193,7 +193,23 @@ We need to choose $v(x, \sigma)$ such that if $x(\sigma_0)$ has density $p(\cdot
 Combining the previous results, we find that the only choice of $v$ is:
 
 $$
-v(x, \sigma) = -\sigma \frac{\partial}{\partial x} \log{p(x; \sigma)}
+v(x, \sigma) = -\sigma \frac{\partial}{\partial x} \log{p(x; \sigma)} \qquad (13)
 $$
 
 [Proof](proofs/how-x-varies-with-sigma.md)
+
+#### Application
+
+Combining (1) and (7), we can write the velocity (13) that keeps the samples' density equal to $p$ in terms of the optimal denoiser:
+
+$$
+v(x, \sigma) = \frac{x - D(x; \sigma)}{\sigma}
+$$
+
+Therefore, if we know $D$, we can use standard techniques for numerically solving differential equations to evolve a sample from pure noise with high $\sigma$ into an approximate sample from $p_0$. This is an approximation for three reasons:
+
+1. We usually do not know the optimal denoiser exactly; it has to be trained from data using the procedure in [Training a denoiser](#training-a-denoiser).
+2. We do not solve the differential equation exactly, so we introduce some truncation error.
+3. The initial sample is an approximation, using that $p(x; \sigma)$ is approximately $N(0, \sigma^2)$ for sufficiently large $\sigma$.
+
+The fitted denoiser can be expensive to compute, so we would like to use solvers that minimise the number of function evaluations (NFE) of $D_{\theta}$. This is a trade-off against choosing a method that minimises truncation error. [Karras et al. (2022)](https://arxiv.org/abs/2206.00364) suggest that Heun's 2nd order method provides "an excellent tradeoff between truncation error and NFE".
