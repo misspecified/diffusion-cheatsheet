@@ -68,3 +68,5 @@ class TwoComponentGaussianMixture:
         mus = np.array([self.gaussians[0].mu, self.gaussians[1].mu])
         sds = np.array([self.gaussians[0].sd, self.gaussians[1].sd])
         return rng.normal(mus[components], sds[components])
+
+TOY_MIXTURE = TwoComponentGaussianMixture([Gaussian(-2, 0.5), Gaussian(1, 1)], [0.3, 0.7])

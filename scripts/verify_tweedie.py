@@ -6,13 +6,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.stats import gaussian_kde
-from diffusion_toy.distributions import Gaussian, TwoComponentGaussianMixture
+from diffusion_toy.distributions import TOY_MIXTURE
 
 FIGURE_DIRECTORY = Path(__file__).resolve().parent.parent / "figures"
 SEED = 0
-MUS = [-2, 1]
-SDS = [0.5, 1]
-WEIGHTS = [0.3, 0.7]
 SIGMA = 1
 N_SAMPLES = 5000
 
@@ -96,10 +93,7 @@ def kde_tweedie_comparison(mixture, rng, n=5000, sigma=1):
 
 def main():
     rng = np.random.default_rng(SEED)
-    mixture = TwoComponentGaussianMixture(
-        [Gaussian(MUS[0], SDS[0]), Gaussian(MUS[1], SDS[1])],
-        WEIGHTS
-    )
+    mixture = TOY_MIXTURE
     bayes_tweedie_comparison(mixture, SIGMA)
     kde_tweedie_comparison(mixture, rng, N_SAMPLES, SIGMA)
 
