@@ -3,6 +3,7 @@ Gaussian and two-component mixture distributions
 """
 
 import numpy as np
+from scipy.optimize.elementwise import find_root
 from scipy.stats import norm
 
 class Gaussian:
@@ -31,6 +32,12 @@ class Gaussian:
 
     def sample(self, n, rng):
         return rng.normal(self.mu, self.sd, n)
+
+    def cdf(self, x):
+        return norm.cdf(x, self.mu, self.sd)
+
+    def quantile(self, p):
+        return norm.ppf(p, self.mu, self.sd)
 
 class TwoComponentGaussianMixture:
     def __init__(self, gaussians, weights):
@@ -68,5 +75,17 @@ class TwoComponentGaussianMixture:
         mus = np.array([self.gaussians[0].mu, self.gaussians[1].mu])
         sds = np.array([self.gaussians[0].sd, self.gaussians[1].sd])
         return rng.normal(mus[components], sds[components])
+
+    def cdf(self, x):
+        return self.weights[0]*self.gaussians[0].cdf(x) + self.weights[1]*self.gaussians[1].cdf(x)
+
+    def quantile(self, p):
+        def f(x, p):
+            return self.cdf(x) - p
+        component_quantiles = [self.gaussians[0].quantile(p), self.gaussians[1].quantile(p)]
+        pad = np.maximum(self.gaussians[0].sd, self.gaussians[1].sd)
+        lower = np.minimum(*component_quantiles) - pad
+        upper = np.maximum(*component_quantiles) + pad
+        return find_root(f, (lower, upper), args=(p,)).x
 
 TOY_MIXTURE = TwoComponentGaussianMixture([Gaussian(-2, 0.5), Gaussian(1, 1)], [0.3, 0.7])
