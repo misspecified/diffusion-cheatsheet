@@ -3,7 +3,7 @@ Assume the setup as in [ODE formulation](../README.md#ode-formulation).
 We aim to show two things. First, the density $q$ of the moving samples satisfies:
 
 $$
-\frac{\partial q}{\partial \sigma} = -\frac{\partial}{\partial x} (v q)
+\frac{\partial q}{\partial \sigma} = -\frac{\partial}{\partial x} (v q) \qquad (13)
 $$
 
 Second, any solution $f$ of this equation with $vf \to 0$ as $x \to -\infty$ and $f(\cdot; \sigma_0) = q(\cdot; \sigma_0)$ is equal to $q$.
@@ -64,7 +64,7 @@ $$
 
 Let $F$ be the CDF of $f$.
 
-Integrating (12) from $-\infty$ to $x$ gives:
+Integrating (13) from $-\infty$ to $x$ gives:
 
 $$
 \frac{\partial}{\partial \sigma} \int_{-\infty}^x f(x'; \sigma) dx' = -\left[ v f \right]_{-\infty}^{x}

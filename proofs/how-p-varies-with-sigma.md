@@ -34,17 +34,17 @@ $$
 \begin{aligned}
 \frac{\partial^2 p}{\partial x^2}
 &= \frac{1}{\sigma^2} \left[ \frac{1}{\sigma^2} \int p_0(x_0) (x_0 - x)^2 N(x; x_0, \sigma^2) dx_0 - \int p_0(x_0) N(x; x_0, \sigma^2) dx_0 \right] \\
-&= \frac{1}{\sigma^4} \int p_0(x_0) \left( (x - x_0)^2 - \sigma^2 \right) N(x; x_0, \sigma^2) dx_0 \qquad (10)
+&= \frac{1}{\sigma^4} \int p_0(x_0) \left( (x - x_0)^2 - \sigma^2 \right) N(x; x_0, \sigma^2) dx_0 \qquad (11)
 \end{aligned}
 $$
 
 Similarly, using the second identity:
 
 $$
-\frac{\partial p}{\partial \sigma} = \int p_0(x_0) \frac{\partial}{\partial \sigma} N(x; x_0, \sigma^2) dx_0 = \frac{1}{\sigma^3} \int p_0(x_0) \left( (x - x_0)^2 - \sigma^2 \right) N(x; x_0, \sigma^2) dx_0 \qquad (11)
+\frac{\partial p}{\partial \sigma} = \int p_0(x_0) \frac{\partial}{\partial \sigma} N(x; x_0, \sigma^2) dx_0 = \frac{1}{\sigma^3} \int p_0(x_0) \left( (x - x_0)^2 - \sigma^2 \right) N(x; x_0, \sigma^2) dx_0 \qquad (12)
 $$
 
-Comparing (10) and (11):
+Comparing (11) and (12):
 
 $$
 \frac{\partial p}{\partial \sigma} = \sigma \frac{\partial^2 p}{\partial x^2}

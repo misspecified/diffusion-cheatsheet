@@ -40,7 +40,7 @@ $$
 p(x; \sigma) = 0.3 N(x; -2, 0.5^2 + \sigma^2) + 0.7 N(x; 1, 1^2 + \sigma^2)
 $$
 
-Consider evolving a sample $x(\sigma_1)$ from $p(\cdot; \sigma_1)$ into a sample $x(\sigma_2)$ from $p(\cdot; \sigma_2)$ by following the ODE $\frac{dx}{d\sigma} = v(x, \sigma)$ with $v$ from (13).
+Consider evolving a sample $x(\sigma_1)$ from $p(\cdot; \sigma_1)$ into a sample $x(\sigma_2)$ from $p(\cdot; \sigma_2)$ by following the ODE $\frac{dx}{d\sigma} = v(x, \sigma)$ with $v$ from (9).
 
 Since we know $p(\cdot; \sigma)$ exactly, we can calculate the exact trajectory using the quantile matching argument from [the proof of the continuity equation](proofs/continuity-equation.md), which shows that $x(\sigma_2)$ must satisfy:
 

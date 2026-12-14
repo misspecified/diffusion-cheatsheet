@@ -169,38 +169,20 @@ Simply applying the denoiser does not do this: it returns the posterior mean, no
 To keep things easy to visualise, we work in the [1-dimensional setup](#setup-additive-gaussian-noise-in-1-dimension).
 Since $\sigma$ will now vary continuously, we write the density of $x_{\sigma}$ as $p(x; \sigma)$ rather than $p_{\sigma}$.
 
-
-We can show that:
-
-$$
-\frac{\partial p}{\partial \sigma} = \sigma \frac{\partial^2 p}{\partial x^2} \qquad (9)
-$$
-
-[Proof](proofs/how-p-varies-with-sigma.md)
-
-Now suppose each sample moves according to the ODE $\frac{dx}{d\sigma} = v(x, \sigma)$ for some smooth function $v$, and let $q(x; \sigma)$ be the density of the moving samples at level $\sigma$. The continuity equation says that:
-
-$$
-\frac{\partial q}{\partial \sigma} = -\frac{\partial}{\partial x} (v q) \qquad (12)
-$$
-
-Conversely, among solutions with $vq \to 0$ as $x \to -\infty$, (12) has only one with a given starting density $q(\cdot; \sigma_0)$. So a solution with $vq \to 0$ is the density of the moving samples if and only if it has the right density at $\sigma_0$.
-
-This is a standard result in fluid dynamics; here is a [sketch proof](proofs/continuity-equation.md).
-
-To sample from $p_0$, we will sample from $p(x; \sigma)$ for very large $\sigma$ and evolve this sample according to some $v(x, \sigma)$.
+To sample from $p_0$, we will sample from $p(x; \sigma)$ for very large $\sigma$ and evolve this sample according to some ODE $\frac{dx}{d\sigma} = v(x, \sigma)$.
 We need to choose $v(x, \sigma)$ such that if $x(\sigma_0)$ has density $p(\cdot; \sigma_0)$, then $x(\sigma)$ has density $p(\cdot; \sigma)$ for all $\sigma$.
-Combining the previous results, we find that the only choice of $v$ is:
+
+We can show that the only choice of $v$ is:
 
 $$
-v(x, \sigma) = -\sigma \frac{\partial}{\partial x} \log{p(x; \sigma)} \qquad (13)
+v(x, \sigma) = -\sigma \frac{\partial}{\partial x} \log{p(x; \sigma)} \qquad (9)
 $$
 
-[Proof](proofs/how-x-varies-with-sigma.md)
+[Sketch proof](proofs/how-x-varies-with-sigma.md)
 
 #### Application
 
-Combining (1) and (7), we can write the velocity (13) that keeps the samples' density equal to $p$ in terms of the optimal denoiser:
+Combining (1) and (7), we can write the velocity (9) that keeps the samples' density equal to $p$ in terms of the optimal denoiser:
 
 $$
 v(x, \sigma) = \frac{x - D(x; \sigma)}{\sigma}
