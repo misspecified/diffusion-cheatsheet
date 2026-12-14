@@ -13,6 +13,7 @@ SEED = 0
 SIGMA = 1
 N_SAMPLES = 5000
 
+
 class GaussianKDE:
     def __init__(self, samples):
         self.kde = gaussian_kde(samples)
@@ -26,8 +27,10 @@ class GaussianKDE:
         """
         return np.gradient(self.density(x), x)
 
+
 def tweedie(p_sigma, x_sigma, sigma):
     return x_sigma + sigma**2 * p_sigma.density_derivative(x_sigma) / p_sigma.density(x_sigma)
+
 
 def make_x_sigma_grid(mixture, width=3, n_points=500):
     mus = [mixture.gaussians[0].mu, mixture.gaussians[1].mu]
@@ -37,6 +40,7 @@ def make_x_sigma_grid(mixture, width=3, n_points=500):
         np.max(mus) + width*np.max(sds),
         n_points
     )
+
 
 def bayes_tweedie_comparison(mixture, sigma=1):
     """
@@ -61,6 +65,7 @@ def bayes_tweedie_comparison(mixture, sigma=1):
     ax.set(xlim=(x_sigma_grid[0], x_sigma_grid[-1]), xlabel=r"$x_\sigma$", ylabel=r"$\mathbb{E}[x_0 \mid x_\sigma]$")
     fig.savefig(FIGURE_DIRECTORY / "bayes-tweedie-comparison.png")
     plt.show()
+
 
 def kde_tweedie_comparison(mixture, rng, n=5000, sigma=1):
     """
@@ -91,11 +96,13 @@ def kde_tweedie_comparison(mixture, rng, n=5000, sigma=1):
     fig.savefig(FIGURE_DIRECTORY / "tweedie-kde-comparison.png")
     plt.show()
 
+
 def main():
     rng = np.random.default_rng(SEED)
     mixture = TOY_MIXTURE
     bayes_tweedie_comparison(mixture, SIGMA)
     kde_tweedie_comparison(mixture, rng, N_SAMPLES, SIGMA)
+
 
 if __name__ == "__main__":
     main()
