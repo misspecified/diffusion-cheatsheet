@@ -6,6 +6,7 @@ import numpy as np
 from scipy.optimize.elementwise import find_root
 from scipy.stats import norm
 
+
 class Gaussian:
     def __init__(self, mu, sd):
         self.mu = mu
@@ -23,7 +24,7 @@ class Gaussian:
 
     def noised(self, sigma):
         return Gaussian(self.mu, np.sqrt(self.sd**2 + sigma**2))
-    
+
     def density(self, x):
         return norm.pdf(x, self.mu, self.sd)
 
@@ -39,6 +40,7 @@ class Gaussian:
     def quantile(self, p):
         return norm.ppf(p, self.mu, self.sd)
 
+
 class TwoComponentGaussianMixture:
     def __init__(self, gaussians, weights):
         self.weights = np.asarray(weights, dtype=float)
@@ -47,7 +49,7 @@ class TwoComponentGaussianMixture:
             raise ValueError("gaussians and weights must all have exactly 2 entries")
         if not all(isinstance(g, Gaussian) for g in self.gaussians):
             raise TypeError("gaussians must all be Gaussian objects")
-    
+
     def clean_given_noisy(self, x_sigma, sigma):
         posterior_gaussians = [self.gaussians[0].clean_given_noisy(x_sigma, sigma), self.gaussians[1].clean_given_noisy(x_sigma, sigma)]
         densities = [self.gaussians[0].noised(sigma).density(x_sigma), self.gaussians[1].noised(sigma).density(x_sigma)]
@@ -87,5 +89,6 @@ class TwoComponentGaussianMixture:
         lower = np.minimum(*component_quantiles) - pad
         upper = np.maximum(*component_quantiles) + pad
         return find_root(f, (lower, upper), args=(p,)).x
+
 
 TOY_MIXTURE = TwoComponentGaussianMixture([Gaussian(-2, 0.5), Gaussian(1, 1)], [0.3, 0.7])

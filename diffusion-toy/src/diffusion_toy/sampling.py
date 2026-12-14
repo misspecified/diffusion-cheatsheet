@@ -3,6 +3,7 @@ from itertools import pairwise
 from functools import partial
 import numpy as np
 
+
 class Denoiser:
     def __init__(self, data_distribution):
         self.data_distribution = data_distribution
@@ -11,6 +12,7 @@ class Denoiser:
         posteriors = [self.data_distribution.clean_given_noisy(x, sigma) for x in x_sigma]
         posterior_means = np.array([posterior.mean() for posterior in posteriors])
         return posterior_means
+
 
 class Sampler:
     def __init__(self, denoiser, noise_levels):
@@ -70,4 +72,11 @@ class StochasticSettings:
     S_tmax: float
     S_noise: float
 
+
 GENCAST_SETTINGS = StochasticSettings(S_churn=2.5, S_tmin=0.75, S_tmax=80, S_noise=1.05)
+
+
+def karras_noise_levels(n_steps, sigma_min, sigma_max, rho):
+    i = np.arange(n_steps)
+    noise_levels = (sigma_max**(1/rho) + (i/(n_steps - 1))*(sigma_min**(1/rho) - sigma_max**(1/rho)))**rho
+    return np.append(noise_levels, 0.0)
