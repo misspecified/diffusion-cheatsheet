@@ -195,3 +195,5 @@ Therefore, if we know $D$, we can use standard techniques for numerically solvin
 3. The initial sample is an approximation, using that $p(x; \sigma)$ is approximately $N(0, \sigma^2)$ for sufficiently large $\sigma$.
 
 The fitted denoiser can be expensive to compute, so we would like to use solvers that minimise the number of function evaluations (NFE) of $D_{\theta}$. This is a trade-off against choosing a method that minimises truncation error. [Karras et al. (2022)](https://arxiv.org/abs/2206.00364) suggest that Heun's 2nd order method provides "an excellent tradeoff between truncation error and NFE".
+
+Euler's method and Heun's method are compared on a toy example in the [numerical verification](verification.md#sampling).
